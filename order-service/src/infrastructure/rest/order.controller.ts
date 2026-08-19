@@ -1,4 +1,14 @@
-import { Body, Controller, Get, HttpCode, HttpStatus, Inject, Param, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Inject,
+  Param,
+  ParseUUIDPipe,
+  Post,
+} from '@nestjs/common';
 import { ApiOperation, ApiResponse } from '@nestjs/swagger';
 import type { CreateOrderUseCase } from '../../domain/port/in/create-order.use-case';
 import type { GetOrderUseCase } from '../../domain/port/in/get-order.use-case';
@@ -30,7 +40,7 @@ export class OrderController {
   @ApiOperation({ summary: 'Get an order by its identifier' })
   @ApiResponse({ status: HttpStatus.OK, type: OrderResponseDto })
   @ApiResponse({ status: HttpStatus.NOT_FOUND, type: ErrorResponseDto })
-  async getOrder(@Param('id') id: string): Promise<OrderResponseDto> {
+  async getOrder(@Param('id', ParseUUIDPipe) id: string): Promise<OrderResponseDto> {
     const order = await this.getOrderUseCase.execute(id);
     return this.restMapper.toResponse(order);
   }
