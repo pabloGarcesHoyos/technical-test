@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+coverage/
+*.log
+
+target/
+.mvn/
+*.class
+
+.idea/
+.vscode/
+*.iml
+
+.DS_Store
+Thumbs.db
