@@ -98,12 +98,12 @@ curl -i -X POST http://localhost:3000/orders \
 
 ```json
 {
-  "id": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "id": "acead78a-d94e-4233-8ca1-f4c5485a6ac3",
   "customerName": "Ada Lovelace",
   "description": "Annual subscription",
   "amount": 800000,
   "status": "PAID",
-  "createdAt": "2026-08-19T14:32:10.123Z"
+  "createdAt": "2026-08-19T23:24:49.892Z"
 }
 ```
 
@@ -112,7 +112,7 @@ Responde `201`. El `status` es `PAID` si el pago fue aprobado, `PAYMENT_FAILED` 
 ### GET /orders/{id}
 
 ```bash
-curl -i http://localhost:3000/orders/c2cab55c-65b4-433a-b51a-53d12566d021
+curl -i http://localhost:3000/orders/acead78a-d94e-4233-8ca1-f4c5485a6ac3
 ```
 
 Responde `200` con el mismo cuerpo, o `404` con código `ORDER_NOT_FOUND` si el id no existe.

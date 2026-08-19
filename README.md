@@ -145,12 +145,12 @@ Content-Type: application/json; charset=utf-8
 
 ```json
 {
-  "id": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "id": "acead78a-d94e-4233-8ca1-f4c5485a6ac3",
   "customerName": "Ada Lovelace",
   "description": "Annual subscription",
   "amount": 800000,
   "status": "PAID",
-  "createdAt": "2026-08-19T14:32:10.123Z"
+  "createdAt": "2026-08-19T23:24:49.892Z"
 }
 ```
 
@@ -168,19 +168,19 @@ HTTP/1.1 201 Created
 
 ```json
 {
-  "id": "6b8f2f0e-1d4a-4a44-9c3c-77a3a1f7c9de",
+  "id": "55ec7379-b1ae-401f-8309-546e18725654",
   "customerName": "Grace Hopper",
   "description": "Enterprise plan",
   "amount": 1500000,
   "status": "PAYMENT_FAILED",
-  "createdAt": "2026-08-19T14:33:02.481Z"
+  "createdAt": "2026-08-19T23:24:50.380Z"
 }
 ```
 
 ### Consultar una orden
 
 ```bash
-curl -i http://localhost:3000/orders/c2cab55c-65b4-433a-b51a-53d12566d021
+curl -i http://localhost:3000/orders/acead78a-d94e-4233-8ca1-f4c5485a6ac3
 ```
 
 ```
@@ -189,19 +189,19 @@ HTTP/1.1 200 OK
 
 ```json
 {
-  "id": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "id": "acead78a-d94e-4233-8ca1-f4c5485a6ac3",
   "customerName": "Ada Lovelace",
   "description": "Annual subscription",
   "amount": 800000,
   "status": "PAID",
-  "createdAt": "2026-08-19T14:32:10.123Z"
+  "createdAt": "2026-08-19T23:24:49.892Z"
 }
 ```
 
 ### Consultar un pago
 
 ```bash
-curl -i http://localhost:8080/payments/9d4c1b6a-0f52-4f2e-8b6d-2a1c5e7f3b90
+curl -i http://localhost:8080/payments/44e0795f-5396-4c01-8858-b5685c01e857
 ```
 
 ```
@@ -210,8 +210,8 @@ HTTP/1.1 200 OK
 
 ```json
 {
-  "paymentId": "9d4c1b6a-0f52-4f2e-8b6d-2a1c5e7f3b90",
-  "orderId": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "paymentId": "44e0795f-5396-4c01-8858-b5685c01e857",
+  "orderId": "acead78a-d94e-4233-8ca1-f4c5485a6ac3",
   "status": "APPROVED"
 }
 ```
@@ -230,7 +230,7 @@ HTTP/1.1 404 Not Found
 {
   "code": "ORDER_NOT_FOUND",
   "message": "Order 00000000-0000-0000-0000-000000000000 was not found",
-  "timestamp": "2026-08-19T14:35:41.902Z"
+  "timestamp": "2026-08-19T23:29:10.079Z"
 }
 ```
 
@@ -249,8 +249,8 @@ HTTP/1.1 400 Bad Request
 ```json
 {
   "code": "INVALID_ORDER",
-  "message": "customerName should not be empty, amount must be a positive number",
-  "timestamp": "2026-08-19T14:36:12.550Z"
+  "message": "customerName should not be empty, customerName must be a string",
+  "timestamp": "2026-08-19T23:25:01.553Z"
 }
 ```
 
@@ -393,8 +393,8 @@ Los dos servicios responden el mismo formato de error:
 ```json
 {
   "code": "ORDER_NOT_FOUND",
-  "message": "Order c2cab55c-65b4-433a-b51a-53d12566d021 was not found",
-  "timestamp": "2026-08-19T14:32:10.123Z"
+  "message": "Order 00000000-0000-0000-0000-000000000000 was not found",
+  "timestamp": "2026-08-19T23:29:10.079Z"
 }
 ```
 

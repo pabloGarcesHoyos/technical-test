@@ -35,7 +35,7 @@ Tabla `payments`:
 | `order_id` | `uuid`, no nulo |
 | `amount` | `numeric(15,2)`, no nulo |
 | `status` | `varchar`, `APPROVED` o `REJECTED` |
-| `created_at` | `timestamp`, no nulo |
+| `created_at` | `timestamptz`, no nulo |
 
 El monto se maneja siempre como `BigDecimal`, nunca como `double` ni `float`, y las comparaciones usan `compareTo`.
 
@@ -82,13 +82,13 @@ Especificación OpenAPI: `http://localhost:8080/openapi`
 ```bash
 curl -i -X POST http://localhost:8080/payments \
   -H "Content-Type: application/json" \
-  -d '{"orderId":"c2cab55c-65b4-433a-b51a-53d12566d021","amount":800000}'
+  -d '{"orderId":"acead78a-d94e-4233-8ca1-f4c5485a6ac3","amount":800000}'
 ```
 
 ```json
 {
-  "paymentId": "9d4c1b6a-0f52-4f2e-8b6d-2a1c5e7f3b90",
-  "orderId": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "paymentId": "44e0795f-5396-4c01-8858-b5685c01e857",
+  "orderId": "acead78a-d94e-4233-8ca1-f4c5485a6ac3",
   "status": "APPROVED"
 }
 ```
@@ -98,7 +98,7 @@ Responde `201`. Con un monto mayor que `1000000` el `status` es `REJECTED`, y ta
 ### GET /payments/{id}
 
 ```bash
-curl -i http://localhost:8080/payments/9d4c1b6a-0f52-4f2e-8b6d-2a1c5e7f3b90
+curl -i http://localhost:8080/payments/44e0795f-5396-4c01-8858-b5685c01e857
 ```
 
 Responde `200` con el mismo cuerpo, o `404` con código `PAYMENT_NOT_FOUND` si el id no existe.
