@@ -25,7 +25,7 @@ Todas tienen valor por defecto, definido en `src/main/resources/application.prop
 
 ## Base de datos
 
-La URL JDBC se compone a partir de `DB_HOST`, `DB_PORT` y `DB_NAME`. `quarkus.hibernate-orm.database.generation=update` crea la tabla `payments` al arrancar. No se usan migraciones.
+La URL JDBC se compone a partir de `DB_HOST`, `DB_PORT` y `DB_NAME`. `quarkus.hibernate-orm.schema-management.strategy=update` crea la tabla `payments` al arrancar. No se usan migraciones.
 
 Tabla `payments`:
 

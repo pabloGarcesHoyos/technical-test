@@ -107,7 +107,7 @@ npm install
 npm run start:dev
 ```
 
-Ambos servicios crean sus tablas automáticamente al arrancar (`synchronize` en TypeORM y `database.generation=update` en Hibernate). No se usan migraciones.
+Ambos servicios crean sus tablas automáticamente al arrancar (`synchronize` en TypeORM y `schema-management.strategy=update` en Hibernate). No se usan migraciones.
 
 ## Endpoints
 
