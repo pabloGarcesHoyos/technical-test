@@ -254,7 +254,7 @@ payment-service/
 │       ├── application/usecase/
 │       │   ├── ProcessPaymentServiceTest.java
 │       │   └── GetPaymentServiceTest.java
-│       └── double/
+│       └── testdouble/
 │           └── InMemoryPaymentRepository.java
 ├── Dockerfile
 ├── pom.xml
