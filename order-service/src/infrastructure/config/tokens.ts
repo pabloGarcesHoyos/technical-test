@@ -1,0 +1,4 @@
+export const ORDER_REPOSITORY = Symbol('ORDER_REPOSITORY');
+export const PAYMENT_GATEWAY = Symbol('PAYMENT_GATEWAY');
+export const CREATE_ORDER_USE_CASE = Symbol('CREATE_ORDER_USE_CASE');
+export const GET_ORDER_USE_CASE = Symbol('GET_ORDER_USE_CASE');
