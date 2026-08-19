@@ -358,7 +358,7 @@ Dev: `@nestjs/cli`, `@nestjs/testing`, `typescript`, `jest`, `ts-jest`, `@types/
 
 `quarkus-rest`, `quarkus-rest-jackson`, `quarkus-hibernate-orm-panache`, `quarkus-jdbc-postgresql`, `quarkus-hibernate-validator`, `quarkus-smallrye-openapi`.
 
-Test: `quarkus-junit5`. **Sin Mockito**, los dobles de prueba se escriben a mano.
+Test: `quarkus-junit`. **Sin Mockito**, los dobles de prueba se escriben a mano.
 
 ---
 
