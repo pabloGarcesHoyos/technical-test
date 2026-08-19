@@ -1,98 +1,202 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# order-service
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+Servicio de órdenes. Crea órdenes, solicita el pago a `payment-service` y actualiza el estado de la orden según la respuesta. Implementa arquitectura hexagonal.
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+Stack: Node.js 20, NestJS 11, TypeScript, TypeORM, PostgreSQL.
 
-## Description
+## Requisitos
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+- Node.js 20 o superior
+- npm 10
+- PostgreSQL 16 con la base `orders_db` creada
+- `payment-service` disponible en la URL configurada
 
-## Project setup
+## Variables de entorno
 
-```bash
-$ npm install
-```
+Copiar `.env.example` a `.env` y ajustar si hace falta. Todas tienen valor por defecto.
 
-## Compile and run the project
+| Variable | Descripción | Valor por defecto |
+|---|---|---|
+| `PORT` | Puerto HTTP del servicio | `3000` |
+| `DB_HOST` | Host de PostgreSQL | `localhost` |
+| `DB_PORT` | Puerto de PostgreSQL | `5432` |
+| `DB_USER` | Usuario de PostgreSQL | `postgres` |
+| `DB_PASSWORD` | Contraseña de PostgreSQL | `postgres` |
+| `DB_NAME` | Base de datos | `orders_db` |
+| `PAYMENT_SERVICE_URL` | URL base de `payment-service` | `http://localhost:8080` |
+| `PAYMENT_SERVICE_TIMEOUT_MS` | Timeout de la llamada al pago, en milisegundos | `5000` |
 
-```bash
-# development
-$ npm run start
+## Base de datos
 
-# watch mode
-$ npm run start:dev
+La configuración de TypeORM está en `src/infrastructure/config/database.config.ts` y lee las variables anteriores. `synchronize` está activo, por lo que la tabla `orders` se crea al arrancar. No se usan migraciones.
 
-# production mode
-$ npm run start:prod
-```
+Tabla `orders`:
 
-## Run tests
+| Columna | Tipo |
+|---|---|
+| `id` | `uuid`, clave primaria, generada por el dominio |
+| `customer_name` | `varchar(255)` |
+| `description` | `varchar(255)` |
+| `amount` | `numeric(15,2)` |
+| `status` | `varchar(32)`, uno de `PENDING`, `PAID`, `PAYMENT_FAILED` |
+| `created_at` | `timestamptz` |
 
-```bash
-# unit tests
-$ npm run test
+El monto se guarda como `numeric(15,2)`. Como el driver de PostgreSQL devuelve `numeric` en forma de `string`, la columna declara un `transformer` explícito que convierte a `number` al leer.
 
-# e2e tests
-$ npm run test:e2e
+## Ejecución
 
-# test coverage
-$ npm run test:cov
-```
-
-## Deployment
-
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
-
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+Instalar dependencias:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install
 ```
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+Desarrollo con recarga automática:
 
-## Resources
+```bash
+npm run start:dev
+```
 
-Check out a few resources that may come in handy when working with NestJS:
+Compilar y ejecutar el build:
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+```bash
+npm run build
+npm run start:prod
+```
 
-## Support
+Con Docker, desde la raíz del repositorio:
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+```bash
+docker compose up --build order-service
+```
 
-## Stay in touch
+## Pruebas
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
+```bash
+npm test
+```
 
-## License
+13 pruebas unitarias sobre los casos de uso, con dobles escritos a mano en `test/double/`. No usan `TestingModule` de NestJS, ni base de datos, ni mocks de jest: instancian directamente `CreateOrderService` y `GetOrderService` pasándoles un repositorio en memoria y un gateway de pago falso configurable en tres modos (`APPROVED`, `REJECTED`, `UNAVAILABLE`).
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+Cobertura:
+
+```bash
+npm run test:cov
+```
+
+## Endpoints
+
+Swagger UI: `http://localhost:3000/api`
+
+### POST /orders
+
+```bash
+curl -i -X POST http://localhost:3000/orders \
+  -H "Content-Type: application/json" \
+  -d '{"customerName":"Ada Lovelace","description":"Annual subscription","amount":800000}'
+```
+
+```json
+{
+  "id": "c2cab55c-65b4-433a-b51a-53d12566d021",
+  "customerName": "Ada Lovelace",
+  "description": "Annual subscription",
+  "amount": 800000,
+  "status": "PAID",
+  "createdAt": "2026-08-19T14:32:10.123Z"
+}
+```
+
+Responde `201`. El `status` es `PAID` si el pago fue aprobado, `PAYMENT_FAILED` si fue rechazado, y `PENDING` si `payment-service` no estaba disponible.
+
+### GET /orders/{id}
+
+```bash
+curl -i http://localhost:3000/orders/c2cab55c-65b4-433a-b51a-53d12566d021
+```
+
+Responde `200` con el mismo cuerpo, o `404` con código `ORDER_NOT_FOUND` si el id no existe.
+
+### Errores
+
+| Código | HTTP | Cuándo |
+|---|---|---|
+| `INVALID_ORDER` | 400 | Validación del DTO o invariante de `Order` |
+| `ORDER_NOT_FOUND` | 404 | Consulta de una orden inexistente |
+| `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
+
+## Estructura de carpetas
+
+```
+src/
+├── domain/
+│   ├── model/
+│   │   ├── order.ts
+│   │   ├── order-status.ts
+│   │   └── payment-result.ts
+│   ├── error/
+│   │   ├── domain.error.ts
+│   │   ├── order-not-found.error.ts
+│   │   ├── invalid-order.error.ts
+│   │   └── payment-gateway-unavailable.error.ts
+│   └── port/
+│       ├── in/
+│       │   ├── create-order.use-case.ts
+│       │   └── get-order.use-case.ts
+│       └── out/
+│           ├── order-repository.port.ts
+│           └── payment-gateway.port.ts
+├── application/
+│   └── usecase/
+│       ├── create-order.service.ts
+│       └── get-order.service.ts
+├── infrastructure/
+│   ├── rest/
+│   │   ├── order.controller.ts
+│   │   ├── dto/
+│   │   ├── mapper/
+│   │   └── exception/
+│   ├── persistence/
+│   │   ├── typeorm-order.repository.ts
+│   │   ├── entity/
+│   │   └── mapper/
+│   ├── client/
+│   │   ├── http-payment.gateway.ts
+│   │   └── dto/
+│   └── config/
+│       ├── tokens.ts
+│       ├── database.config.ts
+│       ├── persistence.module.ts
+│       ├── payment-client.module.ts
+│       └── order.module.ts
+├── app.module.ts
+└── main.ts
+```
+
+### domain
+
+TypeScript puro, sin ninguna dependencia de framework. La única importación externa es `randomUUID` de `node:crypto`, que es biblioteca estándar de la plataforma.
+
+`Order` tiene constructor privado y dos factories: `create`, que valida las invariantes (nombre y descripción no vacíos tras `trim`, monto mayor que cero), genera el id y nace en `PENDING`; y `restore`, que rehidrata desde persistencia sin validar. El estado solo cambia por `markAsPaid()` y `markAsPaymentFailed()`, válidos únicamente desde `PENDING`; cualquier otra transición lanza `InvalidOrderError`.
+
+`port/in/` declara los puertos de entrada que consume el controller. `port/out/` declara los puertos de salida que implementa la infraestructura: el repositorio y el gateway de pago. `PaymentGatewayPort` devuelve `PaymentResult`, un tipo de dominio, no el DTO de la respuesta HTTP.
+
+### application
+
+Los dos casos de uso son clases planas, sin `@Injectable` ni ningún decorador, que reciben sus dependencias por constructor tipadas contra los puertos.
+
+`CreateOrderService` persiste la orden en `PENDING` antes de llamar al gateway; si el gateway lanza `PaymentGatewayUnavailableError` lo captura con `instanceof`, devuelve la orden en `PENDING` y no relanza. Cualquier otro error se relanza. Nunca asigna el estado directamente: siempre invoca los métodos de transición del modelo.
+
+`GetOrderService` lanza `OrderNotFoundError` cuando el repositorio devuelve `null`.
+
+### infrastructure
+
+Única capa que conoce NestJS, TypeORM y HTTP.
+
+`rest/` expone `OrderController`, que inyecta los casos de uso por token con `@Inject` y los tipa contra las interfaces de `domain/port/in/`, nunca contra las clases concretas. Los DTOs de request se validan con `class-validator` mediante el `ValidationPipe` global. `DomainExceptionFilter` es el único lugar donde un error se convierte en respuesta HTTP.
+
+`persistence/` contiene `OrderOrmEntity`, que es una clase distinta del modelo de dominio, y `OrderPersistenceMapper`, que traduce en ambos sentidos campo por campo. `TypeOrmOrderRepository` implementa el puerto de salida y nunca deja escapar la entidad de persistencia.
+
+`client/` contiene `HttpPaymentGateway`, que traduce cualquier fallo de red, timeout o respuesta no exitosa a `PaymentGatewayUnavailableError`, de modo que ningún error de axios cruza hacia la aplicación. Sus DTOs no salen de la carpeta.
+
+`config/` resuelve todo el cableado. `order.module.ts` es el único lugar donde se instancian `CreateOrderService` y `GetOrderService`, mediante `useFactory` inyectando los tokens de los puertos.
