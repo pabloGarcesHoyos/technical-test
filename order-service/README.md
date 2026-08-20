@@ -41,7 +41,7 @@ Tabla `orders`:
 | `status` | `varchar(32)`, uno de `PENDING`, `PAID`, `PAYMENT_FAILED` |
 | `created_at` | `timestamptz` |
 
-El monto se guarda como `numeric(15,2)`. Como el driver de PostgreSQL devuelve `numeric` en forma de `string`, la columna declara un `transformer` explícito que convierte a `number` al leer.
+El monto se guarda como `numeric(15,2)`. Como el driver de PostgreSQL devuelve `numeric` en forma de `string`, la columna declara un `transformer` explícito que convierte a `number` al leer. El DTO de entrada acepta como máximo dos decimales, los mismos que guarda la columna, para que no haya redondeo silencioso entre lo que envía el cliente y lo que queda almacenado.
 
 ## Ejecución
 

@@ -37,7 +37,7 @@ Tabla `payments`:
 | `status` | `varchar`, `APPROVED` o `REJECTED` |
 | `created_at` | `timestamptz`, no nulo |
 
-El monto se maneja siempre como `BigDecimal`, nunca como `double` ni `float`, y las comparaciones usan `compareTo`.
+El monto se maneja siempre como `BigDecimal`, nunca como `double` ni `float`, y las comparaciones usan `compareTo`. El DTO de entrada acepta como máximo dos decimales, los mismos que guarda la columna, para que no haya redondeo silencioso entre lo que envía el cliente y lo que queda almacenado.
 
 ## Ejecución
 

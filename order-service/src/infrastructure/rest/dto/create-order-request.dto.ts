@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsNotEmpty, IsNumber, IsPositive, IsString, MaxLength } from 'class-validator';
 
 const TEXT_MAX_LENGTH = 255;
+const AMOUNT_MAX_DECIMAL_PLACES = 2;
 
 export class CreateOrderRequestDto {
   @ApiProperty({ example: 'Ada Lovelace', maxLength: TEXT_MAX_LENGTH })
@@ -17,7 +18,7 @@ export class CreateOrderRequestDto {
   description!: string;
 
   @ApiProperty({ example: 800000 })
-  @IsNumber()
+  @IsNumber({ maxDecimalPlaces: AMOUNT_MAX_DECIMAL_PLACES })
   @IsPositive()
   amount!: number;
 }
