@@ -1,15 +1,19 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsNotEmpty, IsNumber, IsPositive, IsString } from 'class-validator';
+import { IsNotEmpty, IsNumber, IsPositive, IsString, MaxLength } from 'class-validator';
+
+const TEXT_MAX_LENGTH = 255;
 
 export class CreateOrderRequestDto {
-  @ApiProperty({ example: 'Ada Lovelace' })
+  @ApiProperty({ example: 'Ada Lovelace', maxLength: TEXT_MAX_LENGTH })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(TEXT_MAX_LENGTH)
   customerName!: string;
 
-  @ApiProperty({ example: 'Annual subscription' })
+  @ApiProperty({ example: 'Annual subscription', maxLength: TEXT_MAX_LENGTH })
   @IsString()
   @IsNotEmpty()
+  @MaxLength(TEXT_MAX_LENGTH)
   description!: string;
 
   @ApiProperty({ example: 800000 })
