@@ -109,6 +109,7 @@ Responde `200` con el mismo cuerpo, o `404` con código `PAYMENT_NOT_FOUND` si e
 |---|---|---|
 | `INVALID_PAYMENT` | 400 | Validación del DTO o invariante de `Payment` |
 | `PAYMENT_NOT_FOUND` | 404 | Consulta de un pago inexistente |
+| `NOT_FOUND` | 404 | Ruta inexistente o identificador con formato inválido |
 | `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
 
 ## Estructura de carpetas

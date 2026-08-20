@@ -121,8 +121,9 @@ Responde `200` con el mismo cuerpo, o `404` con código `ORDER_NOT_FOUND` si el 
 
 | Código | HTTP | Cuándo |
 |---|---|---|
-| `INVALID_ORDER` | 400 | Validación del DTO o invariante de `Order` |
+| `INVALID_ORDER` | 400 | Validación del DTO, invariante de `Order` o identificador con formato inválido |
 | `ORDER_NOT_FOUND` | 404 | Consulta de una orden inexistente |
+| `NOT_FOUND` | 404 | Ruta inexistente |
 | `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
 
 ## Estructura de carpetas

@@ -116,7 +116,7 @@ Ambos servicios crean sus tablas automáticamente al arrancar (`synchronize` en 
 | Método | Ruta | Descripción | Códigos |
 |---|---|---|---|
 | POST | `/orders` | Crea la orden y solicita su pago | 201, 400, 500 |
-| GET | `/orders/{id}` | Consulta una orden por su id | 200, 404, 500 |
+| GET | `/orders/{id}` | Consulta una orden por su id | 200, 400, 404, 500 |
 | GET | `/api` | Documentación Swagger UI | 200 |
 
 ### payment-service (http://localhost:8080)
@@ -249,8 +249,8 @@ HTTP/1.1 400 Bad Request
 ```json
 {
   "code": "INVALID_ORDER",
-  "message": "customerName should not be empty, customerName must be a string",
-  "timestamp": "2026-08-19T23:25:01.553Z"
+  "message": "customerName should not be empty, amount must be a positive number",
+  "timestamp": "2026-08-20T00:23:21.589Z"
 }
 ```
 
@@ -402,10 +402,11 @@ El dominio y la aplicación lanzan errores de dominio; la traducción a HTTP ocu
 
 | Código | HTTP | Origen |
 |---|---|---|
-| `INVALID_ORDER` | 400 | Invariante de `Order` o validación del DTO en `order-service` |
+| `INVALID_ORDER` | 400 | Invariante de `Order`, validación del DTO o identificador con formato inválido en `order-service` |
 | `INVALID_PAYMENT` | 400 | Invariante de `Payment` o validación del DTO en `payment-service` |
 | `ORDER_NOT_FOUND` | 404 | `GET /orders/{id}` sobre un id inexistente |
 | `PAYMENT_NOT_FOUND` | 404 | `GET /payments/{id}` sobre un id inexistente |
+| `NOT_FOUND` | 404 | Ruta inexistente en cualquiera de los dos servicios |
 | `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
 
 El handler de 500 responde siempre un mensaje genérico fijo: nunca expone stack traces ni el mensaje interno de la excepción original.
