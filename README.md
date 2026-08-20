@@ -272,6 +272,27 @@ cd payment-service
 ./mvnw test
 ```
 
+## Colección de Postman
+
+El repositorio incluye una colección lista para importar en `postman/technical-test.postman_collection.json`, en formato Collection v2.1. Cubre los trece escenarios de ambos servicios, incluidos los casos de error, con asserts sobre el código HTTP y el cuerpo de la respuesta.
+
+Para importarla: en Postman, `Import` y seleccionar el archivo, o arrastrarlo a la ventana. La colección trae sus propias variables, así que no hace falta crear un environment:
+
+| Variable | Valor por defecto |
+|---|---|
+| `orderServiceUrl` | `http://localhost:3000` |
+| `paymentServiceUrl` | `http://localhost:8080` |
+| `orderId` | vacía, la llena el primer request |
+| `paymentId` | vacía, la llena el primer request de pagos |
+
+Para ejecutarla completa: botón derecho sobre la colección, `Run collection`, y `Run Technical Test - Orders and Payments` en el Collection Runner. Los requests están ordenados para correr de arriba a abajo sin intervención manual, porque los que guardan `orderId` y `paymentId` van antes de los que las consumen.
+
+También se puede ejecutar desde la línea de comandos:
+
+```bash
+npx newman run postman/technical-test.postman_collection.json
+```
+
 ## Decisiones de diseño
 
 ### Si payment-service está caído, la orden queda en PENDING

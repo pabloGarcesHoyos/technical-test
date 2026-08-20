@@ -112,6 +112,16 @@ Responde `200` con el mismo cuerpo, o `404` con código `PAYMENT_NOT_FOUND` si e
 | `NOT_FOUND` | 404 | Ruta inexistente o identificador con formato inválido |
 | `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
 
+## Colección de Postman
+
+La carpeta `postman/` en la raíz del repositorio contiene `technical-test.postman_collection.json`, con los cinco escenarios de este servicio en la carpeta "Payment Service" más los de órdenes. Se importa desde Postman con `Import` y se ejecuta completa con `Run collection` en el Collection Runner; la variable `paymentServiceUrl` apunta por defecto a `http://localhost:8080`.
+
+Desde la línea de comandos, en la raíz del repositorio:
+
+```bash
+npx newman run postman/technical-test.postman_collection.json
+```
+
 ## Estructura de carpetas
 
 ```

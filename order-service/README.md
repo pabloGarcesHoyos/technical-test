@@ -126,6 +126,16 @@ Responde `200` con el mismo cuerpo, o `404` con código `ORDER_NOT_FOUND` si el 
 | `NOT_FOUND` | 404 | Ruta inexistente |
 | `INTERNAL_ERROR` | 500 | Cualquier excepción no controlada |
 
+## Colección de Postman
+
+La carpeta `postman/` en la raíz del repositorio contiene `technical-test.postman_collection.json`, con los ocho escenarios de este servicio en la carpeta "Order Service" más los de pagos. Se importa desde Postman con `Import` y se ejecuta completa con `Run collection` en el Collection Runner; la variable `orderServiceUrl` apunta por defecto a `http://localhost:3000`.
+
+Desde la línea de comandos, en la raíz del repositorio:
+
+```bash
+npx newman run postman/technical-test.postman_collection.json
+```
+
 ## Estructura de carpetas
 
 ```
